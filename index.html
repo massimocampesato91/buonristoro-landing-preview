@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buonristoro Veneto — Progettiamo gratis la tua area break aziendale</title>
+<meta name="description" content="Distributori automatici in comodato d'uso per aziende in Veneto. Progetto 3D gratuito, rifornimento e manutenzione inclusi. Richiedi il progetto gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f8a4d;
+    --green-dark:#0a6d3c;
+    --green-light:#e8f5ee;
+    --ink:#13211a;
+    --ink-soft:#3f5247;
+    --muted:#6b7c72;
+    --line:#e3eae5;
+    --bg:#ffffff;
+    --bg-soft:#f6faf7;
+    --amber:#f3b13c;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,138,77,.10);
+    --shadow-sm:0 4px 14px rgba(19,33,26,.06);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--green);background:var(--green-light);
+    padding:6px 14px;border-radius:999px;margin-bottom:16px;
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+  h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800}
+  .section{padding:72px 0}
+  .section-sm{padding:48px 0}
+  .lead{color:var(--ink-soft);font-size:1.08rem;max-width:620px}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    font-weight:700;font-size:1rem;padding:15px 26px;border-radius:12px;
+    cursor:pointer;border:2px solid transparent;transition:.18s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--green);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn-block{width:100%}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.18rem}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--shadow-sm)
+  }
+  .logo small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);letter-spacing:.06em}
+  .nav-phone{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--green)}
+  .nav-phone .num{font-size:1.05rem}
+  .nav .btn{padding:11px 20px;font-size:.92rem}
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--bg-soft) 0%,#fff 100%);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding:64px 0 72px}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.25rem);font-weight:800;margin-bottom:18px}
+  .hero h1 .hl{color:var(--green)}
+  .hero .lead{font-size:1.16rem;margin-bottom:24px}
+  .microtrust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 26px}
+  .microtrust span{display:flex;align-items:center;gap:7px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .microtrust svg{flex:none}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+  .reassure{font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .hero-visual{position:relative}
+  .hero-card{
+    border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+    background:#fff;border:1px solid var(--line);
+  }
+  .hero-img{
+    height:380px;background:
+      linear-gradient(135deg,rgba(15,138,77,.92),rgba(10,109,60,.92)),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:#fff;position:relative
+  }
+  .hero-img .ph{position:absolute;top:18px;left:18px;font-size:.72rem;background:rgba(0,0,0,.25);
+    padding:5px 11px;border-radius:8px;font-weight:600;letter-spacing:.03em}
+  .hero-img h3{font-size:1.3rem;margin-bottom:4px}
+  .hero-img p{opacity:.92;font-size:.95rem}
+  .float-badge{
+    position:absolute;bottom:-22px;left:-18px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px
+  }
+  .float-badge .big{font-size:1.5rem;font-weight:800;color:var(--green);line-height:1}
+  .float-badge small{font-size:.78rem;color:var(--muted);font-weight:600}
+
+  /* Trust bar */
+  .trustbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .trustbar .wrap{padding:26px 22px}
+  .trustbar .eye{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 38px}
+  .logo-ph{
+    height:42px;min-width:120px;border:1.5px dashed var(--line);border-radius:10px;
+    display:grid;place-items:center;color:#aab8b0;font-weight:700;font-size:.82rem;
+    background:var(--bg-soft);padding:0 16px
+  }
+  .rating-pill{display:inline-flex;align-items:center;gap:9px;background:var(--green-light);
+    border-radius:999px;padding:8px 16px;font-weight:700;color:var(--green-dark);font-size:.92rem}
+  .stars{color:var(--amber);letter-spacing:1px}
+
+  /* Form */
+  .formwrap{background:var(--bg-soft)}
+  .formcard{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:34px;max-width:780px;margin:0 auto
+  }
+  .formcard h2{margin-bottom:8px}
+  .formcard .sub{color:var(--ink-soft);margin-bottom:24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .field label{font-size:.85rem;font-weight:600;color:var(--ink-soft)}
+  .field input,.field select,.field textarea{
+    font-family:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);transition:.15s;width:100%
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-light)
+  }
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--muted);margin:6px 0 18px}
+  .check input{margin-top:3px;width:17px;height:17px;accent-color:var(--green);flex:none}
+  .formnote{font-size:.85rem;color:var(--muted);text-align:center;margin-top:14px;display:flex;
+    align-items:center;justify-content:center;gap:8px}
+  .form-success{
+    display:none;text-align:center;padding:30px 10px
+  }
+  .form-success .ico{width:64px;height:64px;border-radius:50%;background:var(--green-light);
+    display:grid;place-items:center;margin:0 auto 18px}
+  .form-success h3{font-size:1.4rem;margin-bottom:10px}
+  .form-success p{color:var(--ink-soft);max-width:440px;margin:0 auto}
+
+  /* Benefits */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:42px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;
+    transition:.18s;box-shadow:var(--shadow-sm)
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfe6d9}
+  .card .ic{width:50px;height:50px;border-radius:12px;background:var(--green-light);color:var(--green);
+    display:grid;place-items:center;margin-bottom:16px}
+  .card h3{font-size:1.18rem;margin-bottom:8px}
+  .card p{color:var(--ink-soft);font-size:.98rem}
+
+  /* Testimonials */
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+  .tcard .stars{font-size:1.05rem;margin-bottom:12px;display:block}
+  .tcard blockquote{font-size:1rem;color:var(--ink);margin-bottom:18px;font-style:italic}
+  .tcard .who{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-weight:700;flex:none}
+  .who b{display:block;font-size:.95rem}
+  .who small{color:var(--muted);font-size:.83rem}
+  .placeholder-note{
+    background:#fff7e8;border:1px solid #f5dca0;border-radius:10px;padding:12px 16px;
+    font-size:.85rem;color:#8a6314;margin-top:26px;display:flex;gap:10px;align-items:flex-start
+  }
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;counter-reset:s}
+  .step{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--bg-soft);border:1px solid var(--line)}
+  .step .n{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:1.1rem;margin-bottom:16px}
+  .step h3{font-size:1.12rem;margin-bottom:6px}
+  .step p{color:var(--ink-soft);font-size:.96rem}
+
+  /* Quality / certs */
+  .quality{background:var(--ink);color:#fff;border-radius:24px;padding:48px 40px;text-align:center}
+  .quality h2{color:#fff}
+  .quality p{color:#bcd2c6;max-width:560px;margin:12px auto 28px}
+  .certs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .cert{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+    padding:14px 22px;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:9px}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:42px auto 0}
+  .qa{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff}
+  .qa button{width:100%;text-align:left;background:none;border:none;padding:20px 22px;font-family:inherit;
+    font-size:1.05rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;
+    align-items:center;gap:16px}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft)}
+  .qa .ans p{padding:0 22px 20px}
+  .qa.open .ans{max-height:240px}
+  .qa .chev{transition:.25s;flex:none;color:var(--green)}
+  .qa.open .chev{transform:rotate(180deg)}
+
+  /* Final CTA */
+  .finalcta{background:linear-gradient(135deg,var(--green),var(--green-dark));border-radius:24px;
+    padding:54px 40px;text-align:center;color:#fff;margin-bottom:8px}
+  .finalcta h2{color:#fff;margin-bottom:12px}
+  .finalcta p{color:#dbf0e4;max-width:520px;margin:0 auto 26px}
+  .finalcta .btn-primary{background:#fff;color:var(--green-dark)}
+  .finalcta .btn-primary:hover{background:#f0f0f0}
+
+  /* Footer */
+  footer.site{background:var(--ink);color:#a9bcb1;padding:48px 0 30px;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:30px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.04em}
+  footer a:hover{color:#fff}
+  footer ul{list-style:none}
+  footer li{margin-bottom:9px}
+  .socials{display:flex;gap:12px;margin-top:14px}
+  .socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);
+    display:grid;place-items:center;transition:.18s}
+  .socials a:hover{background:var(--green)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.82rem;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  /* Sticky mobile bar */
+  .mobilebar{
+    position:fixed;bottom:0;left:0;right:0;z-index:70;display:none;
+    grid-template-columns:1fr 1fr;gap:0;background:#fff;border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(0,0,0,.08)
+  }
+  .mobilebar a{padding:15px;text-align:center;font-weight:700;display:flex;align-items:center;
+    justify-content:center;gap:8px;font-size:.96rem}
+  .mobilebar .call{color:var(--green)}
+  .mobilebar .req{background:var(--green);color:#fff}
+
+  /* WhatsApp float */
+  .wa{position:fixed;right:18px;bottom:18px;z-index:65;width:58px;height:58px;border-radius:50%;
+    background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);
+    transition:.18s}
+  .wa:hover{transform:scale(1.07)}
+
+  /* Responsive */
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;padding:44px 0 56px}
+    .hero-visual{order:-1}
+    .cards,.tgrid,.steps,.foot-grid{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .float-badge{left:auto;right:-6px}
+  }
+  @media(max-width:680px){
+    .nav-phone .num,.nav .btn span.full{display:none}
+    .section{padding:52px 0}
+    .mobilebar{display:grid}
+    .wa{bottom:74px}
+    .hero-cta .btn{flex:1}
+    .quality,.finalcta{padding:38px 24px;border-radius:18px}
+    .formcard{padding:24px}
+    body{padding-bottom:56px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="mark">☕</span>
+      <span>Buonristoro<small>Veneto · DeltAromi</small></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <a href="tel:+39800914298" class="nav-phone">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">800 914 298</span>
+      </a>
+      <a href="#form" class="btn btn-primary"><span class="full">Richiedi il progetto</span><span style="display:none">Progetto</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Distributori automatici · Veneto</span>
+      <h1>Progettiamo <span class="hl">gratis</span> la tua nuova area break aziendale. E ce ne occupiamo noi.</h1>
+      <p class="lead">Layout su misura, distributori in comodato d'uso, rifornimento e manutenzione inclusi. Tu pensi al lavoro, alla pausa pensiamo noi.</p>
+      <div class="microtrust">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f8a4d" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>+33 sedi servite in Veneto</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f8a4d" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>60 anni di esperienza</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f8a4d" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Certificati ISO 22000</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#form" class="btn btn-primary">Richiedi il progetto gratuito →</a>
+        <a href="tel:+39800914298" class="btn btn-ghost">📞 Parla con un commerciale</a>
+      </div>
+      <p class="reassure">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7c72" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        Nessun costo, nessun impegno. Ti rispondiamo entro 1 giorno lavorativo.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-img">
+          <span class="ph">📷 Foto reale area break installata (Veneto)</span>
+          <h3>La tua area break, rinnovata</h3>
+          <p>Caffè, bevande e snack in un ambiente ordinato e brandizzato.</p>
+        </div>
+      </div>
+      <div class="float-badge">
+        <span class="big">3D</span>
+        <span><b style="color:var(--ink)">Progettazione gratuita</b><br><small>Vedi l'area prima di decidere</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trustbar">
+  <div class="wrap">
+    <p class="eye">Ci hanno già scelto in Veneto</p>
+    <div class="logos">
+      <div class="logo-ph">Logo cliente</div>
+      <div class="logo-ph">Logo cliente</div>
+      <div class="logo-ph">Logo cliente</div>
+      <div class="logo-ph">Logo cliente</div>
+      <div class="logo-ph">Logo cliente</div>
+      <span class="rating-pill"><span class="stars">★★★★★</span> 4,8 su Google · XX recensioni</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORM (mid scroll) -->
+<section class="section formwrap" id="form">
+  <div class="wrap">
+    <div class="formcard">
+      <div id="form-fields">
+        <h2>Ricevi il tuo progetto gratuito su misura</h2>
+        <p class="sub">Compila in 30 secondi. Un nostro commerciale ti ricontatta entro 1 giorno lavorativo con una proposta pensata sulla tua sede.</p>
+        <form id="lead-form" novalidate>
+          <div class="grid2">
+            <div class="field">
+              <label for="nome">Nome e cognome *</label>
+              <input id="nome" name="nome" type="text" required placeholder="Mario Rossi">
+            </div>
+            <div class="field">
+              <label for="email">Email aziendale *</label>
+              <input id="email" name="email" type="email" required placeholder="nome@azienda.it">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="tel">Telefono *</label>
+              <input id="tel" name="tel" type="tel" required placeholder="3XX XXXXXXX">
+            </div>
+            <div class="field">
+              <label for="dip">Numero di dipendenti *</label>
+              <select id="dip" name="dipendenti" required>
+                <option value="">Seleziona…</option>
+                <option>1-5</option>
+                <option>5-10</option>
+                <option>10+</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="prov">Provincia <span style="color:var(--muted);font-weight:400">(facoltativo)</span></label>
+            <select id="prov" name="provincia">
+              <option value="">Seleziona…</option>
+              <option>Belluno</option><option>Padova</option><option>Rovigo</option>
+              <option>Treviso</option><option>Venezia</option><option>Verona</option><option>Vicenza</option>
+            </select>
+          </div>
+          <label class="check">
+            <input type="checkbox" required>
+            <span>Ho letto e accetto la <a href="#" style="color:var(--green);font-weight:600">Privacy Policy</a>. I tuoi dati sono al sicuro: niente spam, solo la tua proposta.</span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Richiedi il progetto gratuito</button>
+          <p class="formnote">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7c72" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            I tuoi dati sono al sicuro. Ti rispondiamo entro 1 giorno lavorativo.
+          </p>
+        </form>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0f8a4d" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Grazie! Richiesta ricevuta.</h3>
+        <p>Un nostro commerciale ti ricontatta entro 1 giorno lavorativo. Per qualcosa di urgente, chiamaci allo <a href="tel:+39800914298" style="color:var(--green);font-weight:700">800 914 298</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="max-width:640px">
+      <span class="eyebrow">Cosa ricevi</span>
+      <h2>Un servizio completo, senza pensieri</h2>
+      <p class="lead center" style="margin-top:12px">Non un preventivo generico, ma una proposta su misura per la tua azienda.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h3>Progettazione 3D gratuita</h3>
+        <p>Vedi la tua area break prima di decidere: layout e simulazione 3D su misura, senza impegno.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Comodato d'uso, zero canone macchine</h3>
+        <p>I distributori li mettiamo noi. Tu paghi solo i prodotti erogati: nessun investimento iniziale.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Gestione completa a 360°</h3>
+        <p>Rifornimento, pulizia e manutenzione gestiti da noi. Più scelta per i dipendenti, meno richieste per te.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2c1 4 4 5 4 9a3 3 0 1 1-6 0c0-1 .5-1.8 1-2.5"/><path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-3-7"/></svg></div>
+        <h3>Prodotti per il benessere</h3>
+        <p>Assortimento personalizzabile con linea salute: GlutenFree, Vegan, Low Sugar. Welfare concreto per il team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="section" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="center" style="max-width:640px">
+      <span class="eyebrow">Dicono di noi</span>
+      <h2>Aziende del Veneto che hanno rinnovato la pausa con noi</h2>
+    </div>
+    <div class="tgrid">
+      <div class="tcard">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Area break ridisegnata e gestita dal 2022. Zero pensieri sul rifornimento, i dipendenti sono molto più soddisfatti."</blockquote>
+        <div class="who"><span class="avatar">A</span><span><b>[Azienda da inserire]</b><small>Manifatturiero · Vicenza · 80 dipendenti</small></span></div>
+      </div>
+      <div class="tcard">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Proposta su misura e installazione veloce. Il fatto che gestiscano tutto loro ci ha fatto risparmiare tempo prezioso."</blockquote>
+        <div class="who"><span class="avatar">B</span><span><b>[Azienda da inserire]</b><small>Servizi · Padova · 45 dipendenti</small></span></div>
+      </div>
+      <div class="tcard">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Avevamo già un fornitore: ci hanno fatto una proposta a confronto e abbiamo cambiato. Più scelta, prezzi chiari."</blockquote>
+        <div class="who"><span class="avatar">C</span><span><b>[Azienda da inserire]</b><small>Logistica · Treviso · 120 dipendenti</small></span></div>
+      </div>
+    </div>
+    <div class="placeholder-note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6314" stroke-width="2" style="flex:none"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+      <span><b>Da completare prima del lancio:</b> testimonial reali con nome azienda + risultato e widget recensioni Google. È il fattore a più alto impatto sul confronto tra preventivi (vedi audit, finding D4).</span>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="max-width:640px">
+      <span class="eyebrow">Come funziona</span>
+      <h2>Dalla richiesta all'installazione, in 3 step</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Richiedi il progetto</h3><p>Compili il form in 30 secondi o ci chiami al numero verde.</p></div>
+      <div class="step"><div class="n">2</div><h3>Sopralluogo e progettazione 3D</h3><p>Veniamo da te, misuriamo gli spazi e ti mostriamo l'area break in 3D. Gratis e senza impegno.</p></div>
+      <div class="step"><div class="n">3</div><h3>Installazione e gestione</h3><p>Installiamo i distributori in comodato e ci occupiamo di tutto: rifornimento, pulizia, manutenzione.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY / CERTS -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="quality">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">Qualità & impatto</span>
+      <h2>Qualità certificata e impatto positivo</h2>
+      <p>Distributori italiani conformi ai più alti standard di sicurezza alimentare. E ogni giorno recuperiamo l'invenduto a favore del Banco Alimentare.</p>
+      <div class="certs">
+        <div class="cert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0a8" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>ISO 9001</div>
+        <div class="cert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0a8" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>ISO 22000</div>
+        <div class="cert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0a8" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>UNI/PDR 125</div>
+        <div class="cert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0a8" stroke-width="2"><path d="M12 2 2 7l10 5 10-5z"/></svg>Banco Alimentare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="max-width:640px">
+      <span class="eyebrow">Domande frequenti</span>
+      <h2>Tutto quello che vuoi sapere</h2>
+    </div>
+    <div class="faq">
+      <div class="qa">
+        <button>Quanto costa il servizio? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ans"><p>Le macchine sono in comodato d'uso: nessun canone, nessun investimento iniziale. Paghi solo i prodotti erogati. Il progetto e il sopralluogo sono gratuiti e senza impegno.</p></div>
+      </div>
+      <div class="qa">
+        <button>Siete nella mia zona? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ans"><p>Operiamo in tutto il Veneto: Belluno, Padova, Rovigo, Treviso, Venezia, Verona, Vicenza.</p></div>
+      </div>
+      <div class="qa">
+        <button>Posso scegliere i prodotti? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ans"><p>Sì, l'assortimento è completamente personalizzabile, inclusa la linea salute (GlutenFree, Vegan, Low Sugar).</p></div>
+      </div>
+      <div class="qa">
+        <button>E se ho già un fornitore? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ans"><p>Ti facciamo una proposta a confronto, senza impegno. Decidi tu se ti conviene cambiare.</p></div>
+      </div>
+      <div class="qa">
+        <button>Quanto ci mettete a installare? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ans"><p>Dopo il sopralluogo concordiamo i tempi: in genere bastano pochi giorni lavorativi. <em>(Tempistica media da confermare con il cliente.)</em></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="finalcta">
+      <h2>Pronto a rinnovare la pausa della tua azienda?</h2>
+      <p>Richiedi ora il tuo progetto gratuito su misura. Nessun costo, nessun impegno.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+        <a href="#form" class="btn btn-primary">Richiedi il progetto gratuito →</a>
+        <a href="tel:+39800914298" class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">📞 800 914 298</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="mark">☕</span><span>Buonristoro<small style="color:#a9bcb1">Veneto · DeltAromi SRL</small></span></div>
+        <p style="max-width:300px">Distributori automatici e aree break gestite per le aziende del Veneto. 60 anni di esperienza, con la forza del gruppo Buonristoro.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M9 8H6v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3V1h-3a5 5 0 0 0-5 5z"/></svg></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+          <a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM0 8h5v16H0zM7.5 8H12v2.2h.07c.63-1.2 2.17-2.46 4.46-2.46C21.27 7.74 24 10 24 14.6V24h-5v-8.4c0-2-.04-4.6-2.8-4.6s-3.2 2.2-3.2 4.45V24h-5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Servizio</h4>
+        <ul>
+          <li><a href="#form">Richiedi il progetto</a></li>
+          <li><a href="tel:+39800914298">800 914 298</a></li>
+          <li><a href="#">Come funziona</a></li>
+          <li><a href="#">Certificazioni</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li>Via Palù 20</li>
+          <li>36040 Grumolo delle Abbadesse (VI)</li>
+          <li>P.IVA IT01533800387</li>
+          <li><a href="mailto:info@buonristoro.net">info@buonristoro.net</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DeltAromi SRL — Concessionario Buonristoro Veneto</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="mobilebar">
+  <a href="tel:+39800914298" class="call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chiama</a>
+  <a href="#form" class="req">Richiedi il progetto</a>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa" href="https://wa.me/39800914298?text=Salve,%20vorrei%20un%20preventivo%20per%20la%20mia%20sede%20in%20Veneto." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.987-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.qa button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var qa=b.parentElement;
+      var open=qa.classList.contains('open');
+      document.querySelectorAll('.qa').forEach(function(x){x.classList.remove('open')});
+      if(!open)qa.classList.add('open');
+    });
+  });
+
+  // Form submit -> success state + (placeholder) conversion event
+  document.getElementById('lead-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){this.reportValidity();return;}
+    // ⬇️ Punto di aggancio conversione GA4 reale (form_submit). NON usare percent_scrolled per il bidding.
+    if(window.dataLayer){window.dataLayer.push({event:'form_submit',form:'lead_landing'});}
+    document.getElementById('form-fields').style.display='none';
+    document.getElementById('form-success').style.display='block';
+    document.getElementById('form').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // Pre-fill provincia da geo-IP (opzionale, non bloccante).
+  // Sostituire con il tuo servizio geo-IP in produzione. Esempio:
+  // fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+  //   var map={'Vicenza':'Vicenza','Padova':'Padova','Verona':'Verona','Venice':'Venezia','Treviso':'Treviso','Rovigo':'Rovigo','Belluno':'Belluno'};
+  //   if(map[d.city]){document.getElementById('prov').value=map[d.city];}
+  // }).catch(()=>{});
+</script>
+</body>
+</html>
